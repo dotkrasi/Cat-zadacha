@@ -1,0 +1,23 @@
+﻿@model List<Kotki.Data.Entities.Breed>
+
+<h2 class="text-black">Breeds List</h2>
+<div class="mb-3">
+    <a asp-controller="Breeds" asp-action="Create" class="btn btn-warning" style="padding: 4px 16px; font-size: 16px;">Add Breed</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var breed in Model)
+        {
+            <tr>
+                <td>@breed.ID</td>
+                <td>@breed.Title</td>
+            </tr>
+        }
+    </tbody>
+</table>

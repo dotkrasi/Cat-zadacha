@@ -1,0 +1,25 @@
+﻿@model Kotki.Data.Entities.Cat
+
+<h2 class="text-black">Create cat: </h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Age" class="form-label">Age</label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="ImageUrl" class="form-label">ImageURL</label>
+        <input asp-for="ImageUrl" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="BreedID" class="form-label">Breed</label>
+        <select asp-for="BreedID" asp-items="ViewBag.Breeds" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</form>
+<div asp-validation-summary="All"></div>

@@ -1,0 +1,28 @@
+﻿@model List<Kotki.Data.Entities.Cat>
+
+<h2 class="text-black">Cats List</h2>
+<div class="mb-3">
+    <a asp-controller="Cats" asp-action="Create" class="btn btn-warning" style="padding: 4px 16px; font-size: 16px;">Add Cat</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Image</th>
+            <th>Breed</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.Name</td>
+                <td>@cat.Age</td>
+                <td>
+                    <img src="@cat.ImageUrl" alt="@cat.Name" style="max-width: 100px; max-height: 100px;" />
+                </td>
+                <td>@cat.Breed?.Title</td>
+            </tr>
+        }
+    </tbody>
